@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Presente, Duración, Emociones, Aprendizaje | VaBien Akademi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f0c29,#1a1a3e,#24243e);color:#e0e0e0;min-height:100vh;padding:10px}
+.container{max-width:720px;margin:0 auto;padding:10px}
+.header{text-align:center;padding:28px 15px;background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(245,158,11,0.3)}
+.header .brand{font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:8px}
+.header h1{font-size:19px;font-weight:800;color:#fff;line-height:1.3}
+.header .subtitle{font-size:11px;color:rgba(255,255,255,0.7);margin-top:8px;line-height:1.5}
+.info-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 18px;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.timer{font-size:18px;font-weight:700;color:#f59e0b}
+.timer.warning{color:#f39c12}
+.timer.danger{color:#e74c3c;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.progress-text{font-size:14px;font-weight:600;color:rgba(255,255,255,0.7)}
+.progress-bar-container{width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress-bar{height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:3px;transition:width 0.4s ease;width:0%}
+.section-label{display:inline-block;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.sec-pronom{background:rgba(168,85,247,0.15);color:#a855f7;border:1px solid rgba(168,85,247,0.3)}
+.sec-irreg{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+.sec-cambio{background:rgba(34,197,94,0.15);color:#22c55e;border:1px solid rgba(34,197,94,0.3)}
+.sec-desde{background:rgba(14,165,233,0.15);color:#0ea5e9;border:1px solid rgba(14,165,233,0.3)}
+.sec-costar{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3)}
+.sec-recursos{background:rgba(251,146,60,0.15);color:#fb923c;border:1px solid rgba(251,146,60,0.3)}
+.sec-recom{background:rgba(236,72,153,0.15);color:#ec4899;border:1px solid rgba(236,72,153,0.3)}
+.sec-aprend{background:rgba(20,184,166,0.15);color:#14b8a6;border:1px solid rgba(20,184,166,0.3)}
+.sec-sent{background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)}
+.sec-okuma{background:rgba(249,115,22,0.15);color:#fb923c;border:1px solid rgba(249,115,22,0.3)}
+.question-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:22px 18px;margin-bottom:16px;transition:all 0.3s ease}
+.question-card.correct-card{border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.05)}
+.question-card.wrong-card{border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.05)}
+.question-number{font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:8px}
+.question-text{font-size:16px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.5}
+.reading-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:18px;margin-bottom:20px;font-size:13px;line-height:1.8;color:rgba(255,255,255,0.85)}
+.reading-box .rtitle{font-size:16px;font-weight:800;margin-bottom:12px}
+.reading-box .person{font-weight:800;display:inline-block;padding:3px 12px;border-radius:8px;margin:8px 0 4px;font-size:12px}
+.reading-box .p1{background:rgba(6,182,212,0.2);color:#22d3ee}
+.reading-box .p2{background:rgba(34,197,94,0.2);color:#86efac}
+.reading-box .p3{background:rgba(236,72,153,0.2);color:#f9a8d4}
+.reading-box .p4{background:rgba(99,102,241,0.2);color:#a5b4fc}
+.reading-box .p5{background:rgba(251,146,60,0.2);color:#fdba74}
+.reading-box .p6{background:rgba(168,85,247,0.2);color:#c4b5fd}
+.options-grid{display:flex;flex-direction:column;gap:10px}
+.option-btn{display:flex;align-items:center;width:100%;padding:14px 16px;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.1);border-radius:14px;color:#e0e0e0;font-family:'Poppins',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all 0.25s ease;text-align:left;-webkit-tap-highlight-color:transparent}
+.option-btn:hover:not(.disabled){background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.4);transform:translateY(-1px)}
+.option-btn:active:not(.disabled){transform:scale(0.98)}
+.option-btn .letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.1);font-weight:700;font-size:13px;margin-right:12px;flex-shrink:0}
+.option-btn.correct{background:rgba(34,197,94,0.15);border-color:#22c55e;color:#22c55e}
+.option-btn.correct .letter{background:#22c55e;color:#fff}
+.option-btn.wrong{background:rgba(239,68,68,0.15);border-color:#ef4444;color:#ef4444}
+.option-btn.wrong .letter{background:#ef4444;color:#fff}
+.option-btn.disabled{cursor:default;opacity:0.6}
+.option-btn.correct.disabled,.option-btn.wrong.disabled{opacity:1}
+.explanation{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.6;display:none}
+.explanation.show{display:block}
+.explanation.correct-exp{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:#86efac}
+.explanation.wrong-exp{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#fca5a5}
+.submit-section{text-align:center;margin:30px 0}
+.submit-btn{padding:16px 50px;font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);border:none;border-radius:16px;cursor:pointer;transition:all 0.3s ease;box-shadow:0 6px 24px rgba(245,158,11,0.4)}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,0.5)}
+.submit-btn:active{transform:scale(0.97)}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.results-panel{display:none;background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.2);border-radius:22px;padding:30px 22px;margin:20px 0;text-align:center}
+.results-panel.show{display:block}
+.results-title{font-size:24px;font-weight:800;color:#fff;margin-bottom:20px}
+.score-circle{width:140px;height:140px;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff;position:relative}
+.score-circle::before{content:'';position:absolute;inset:0;border-radius:50%;padding:4px;background:conic-gradient(var(--score-color) var(--score-deg),rgba(255,255,255,0.1) 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stat-box{background:rgba(255,255,255,0.05);border-radius:14px;padding:16px}
+.stat-box .stat-num{font-size:28px;font-weight:800}
+.stat-box .stat-label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px}
+.correct-stat{color:#22c55e}
+.wrong-stat{color:#ef4444}
+.section-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.section-score-item{background:rgba(255,255,255,0.05);border-radius:12px;padding:12px;text-align:center}
+.section-score-item .ss-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,0.6)}
+.section-score-item .ss-value{font-size:20px;font-weight:800;color:#fff}
+.section-score-item .ss-detail{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+.restart-btn{margin-top:20px;padding:14px 40px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:14px;cursor:pointer;transition:all 0.3s ease}
+.restart-btn:hover{background:rgba(255,255,255,0.15)}
+.footer{text-align:center;padding:20px;font-size:12px;color:rgba(255,255,255,0.3)}
+.footer span{color:#f59e0b;font-weight:600}
+.divider{text-align:center;padding:18px 0;margin:10px 0}
+.divider-text{display:inline-block;padding:8px 24px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);color:#fb923c}
+@media(max-width:480px){.header h1{font-size:17px}.question-text{font-size:15px}.option-btn{font-size:14px;padding:12px 14px}.results-title{font-size:20px}.score-circle{width:120px;height:120px;font-size:30px}}
+</style>
+</head>
+<body>
+    <body> <center>
+        <img src="logolarımız/VaBien_Akademi_logo_yatay-01.jpg" alt=""
+        width="350" height="175">
+    </body>
+<div class="container">
+<div class="header">
+<div class="brand">VaBien Akademi</div>
+<h1>Presente · Duración · Emociones · Aprendizaje</h1>
+<div class="subtitle">Düzensiz Fiiller · Kök Değişimleri · Desde/Desde hace · Costar<br>Duygu İfadeleri · Dil Öğrenimi · Tavsiye Yapıları · Okuduğunu Anlama</div>
+</div>
+<div class="info-bar">
+<div class="timer" id="timer">⏱ 50:00</div>
+<div class="progress-text" id="progressText">0 / 50</div>
+</div>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<div id="questionsContainer"></div>
+<div class="submit-section"><button class="submit-btn" id="submitBtn" onclick="submitTest()">Testi Bitir ✓</button></div>
+<div class="results-panel" id="resultsPanel">
+<div class="results-title">📊 Test Sonuçları</div>
+<div class="score-circle" id="scoreCircle">0%</div>
+<div class="stats-grid">
+<div class="stat-box"><div class="stat-num correct-stat" id="correctCount">0</div><div class="stat-label">Doğru</div></div>
+<div class="stat-box"><div class="stat-num wrong-stat" id="wrongCount">0</div><div class="stat-label">Yanlış</div></div>
+</div>
+<div class="section-scores" id="sectionScores"></div>
+<button class="restart-btn" onclick="location.reload()">🔄 Tekrar Dene</button>
+</div>
+<div class="footer">© 2026 <span>VaBien Akademi</span> · Tüm hakları saklıdır.</div>
+</div>
+<script>
+var TOTAL=50;
+var READING_START=42;
+var questions=[{"section": "Verbos Pronominales", "sectionClass": "sec-pronom", "q": "SENTIRSE fiilinin 'yo' çekimi hangisidir?", "options": ["me sento", "me siento", "se siento", "me siento"], "correct": 1, "explanation": "SENTIRSE: yo → me siento. E>IE kök değişimi + dönüşlü zamir 'me'."}, {"section": "Verbos Pronominales", "sectionClass": "sec-pronom", "q": "LEVANTARSE fiilinin 'nosotros' çekimi hangisidir?", "options": ["se levantamos", "nos levantamos", "nos levantemos", "me levantamos"], "correct": 1, "explanation": "Nosotros → nos levantamos. 1. çoğul şahıs zamiri 'nos' tur."}, {"section": "Verbos Pronominales", "sectionClass": "sec-pronom", "q": "SENTIRSE fiilinin 'ellos' çekimi hangisidir?", "options": ["se sienten", "se senten", "se sinten", "les sienten"], "correct": 0, "explanation": "SENTIRSE: ellos → se sienten. E>IE kök değişimi + zamir 'se'."}, {"section": "Verbos Pronominales", "sectionClass": "sec-pronom", "q": "'Ella ___ muy temprano todos los días.' (levantarse) boşluğa ne gelir?", "options": ["me levanta", "te levanta", "se levanta", "nos levanta"], "correct": 2, "explanation": "Ella → se levanta. 3. tekil şahıs dönüşlü zamiri 'se' dir."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "SER fiilinin 'nosotros' çekimi hangisidir?", "options": ["semos", "somos", "samos", "seremos"], "correct": 1, "explanation": "SER: nosotros → somos. SER tamamen düzensiz: soy, eres, es, somos, sois, son."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "ESTAR fiilinin 'yo' çekimi hangisidir?", "options": ["esto", "estoy", "estás", "soy"], "correct": 1, "explanation": "ESTAR: yo → estoy. ESTAR düzensizdir: estoy, estás, está, estamos, estáis, están."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "IR fiilinin 'vosotros' çekimi hangisidir?", "options": ["van", "vamos", "vais", "veis"], "correct": 2, "explanation": "IR: vosotros → vais. IR tamamen düzensiz: voy, vas, va, vamos, vais, van."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "DECIR fiilinin 'yo' çekimi hangisidir?", "options": ["deco", "decio", "digo", "dizo"], "correct": 2, "explanation": "DECIR: yo → digo. 1. tekil şahıs düzensiz (-go). Diğerleri: dices, dice, decimos, decís, dicen."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "TENER fiilinin 'ellos' çekimi hangisidir?", "options": ["tenemos", "tienes", "tienemos", "tienen"], "correct": 3, "explanation": "TENER: ellos → tienen. E>IE değişimi: tengo, tienes, tiene, tenemos, tenéis, tienen."}, {"section": "Verbos Irregulares", "sectionClass": "sec-irreg", "q": "Hangisi 1. tekil şahısta -go ile biten fiillerden biri DEĞİLDİR?", "options": ["hacer (hago)", "poner (pongo)", "querer (quiero)", "salir (salgo)"], "correct": 2, "explanation": "QUERER → yo quiero (-go ile bitmez, E>IE değişimi). Hacer→hago, poner→pongo, salir→salgo, saber→sé (düzensiz)."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "PODER (O>UE) fiilinin 'tú' çekimi hangisidir?", "options": ["podes", "puedes", "podéis", "puedas"], "correct": 1, "explanation": "PODER: tú → puedes. O harfi UE olur: puedo, puedes, puede, podemos, podéis, pueden."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "QUERER (E>IE) fiilinin 'él' çekimi hangisidir?", "options": ["quere", "quieres", "quiere", "queremos"], "correct": 2, "explanation": "QUERER: él → quiere. E harfi IE olur: quiero, quieres, quiere, queremos, queréis, quieren."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "PEDIR (E>I) fiilinin 'yo' çekimi hangisidir?", "options": ["pedo", "pido", "pedo", "piedo"], "correct": 1, "explanation": "PEDIR: yo → pido. E harfi I olur: pido, pides, pide, pedimos, pedís, piden."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "CONOCER (C>ZC) fiilinin 'yo' çekimi hangisidir?", "options": ["conoco", "conozco", "conoczo", "conosco"], "correct": 1, "explanation": "CONOCER: yo → conozco. C harfi ZC olur ama SADECE yo'da: conozco. Diğerleri düzenli: conoces, conoce..."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "Hangisi E>I kök değişimine sahip bir fiildir?", "options": ["poder", "querer", "vestirse", "conocer"], "correct": 2, "explanation": "VESTIRSE E>I grubundadır: me visto, te vistes... PODER O>UE, QUERER E>IE, CONOCER C>ZC."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "O>UE, E>IE, E>I değişimleri hangi şahıslarda OLMAZ?", "options": ["yo, tú", "él, ellos", "nosotros, vosotros", "tú, él"], "correct": 2, "explanation": "Kök değişimleri nosotros ve vosotros'ta olmaz: podemos/podéis, queremos/queréis, pedimos/pedís."}, {"section": "Cambio Vocálico", "sectionClass": "sec-cambio", "q": "Hangisi C>ZC düzensizliğine sahip bir fiildir?", "options": ["decir", "pedir", "traducir", "poder"], "correct": 2, "explanation": "TRADUCIR C>ZC grubundadır: yo traduzco. Diğerleri: conducir→conduzco, conocer→conozco."}, {"section": "Desde / Desde hace", "sectionClass": "sec-desde", "q": "'Vivo en Madrid ___ 2014.' boşluğa ne gelir?", "options": ["desde hace", "desde", "hace", "por"], "correct": 1, "explanation": "'Desde + tarih/zaman noktası'. 2014 bir tarih → desde 2014. 'Madrid'de 2014'ten beri yaşıyorum.'"}, {"section": "Desde / Desde hace", "sectionClass": "sec-desde", "q": "'Estudio español ___ dos años.' boşluğa ne gelir?", "options": ["desde", "desde hace", "desde el", "por"], "correct": 1, "explanation": "'Desde hace + süre (yıl/ay/hafta/gün)'. İki yıl bir süre → desde hace dos años."}, {"section": "Desde / Desde hace", "sectionClass": "sec-desde", "q": "'¿___ cuándo conoces a Pedro?' boşluğa ne gelir?", "options": ["Desde hace", "Hace", "Por", "Desde"], "correct": 3, "explanation": "'¿Desde cuándo...?' = Ne zamandan beri...? Süre sormak için kullanılır."}, {"section": "Desde / Desde hace", "sectionClass": "sec-desde", "q": "'DESDE' ile 'DESDE HACE' arasındaki fark nedir?", "options": ["Fark yoktur", "Desde + süre, desde hace + tarih", "Desde + tarih/nokta, desde hace + süre", "Desde geçmiş, desde hace gelecek için"], "correct": 2, "explanation": "DESDE + belirli tarih/nokta (desde enero, desde 2014). DESDE HACE + süre (desde hace 2 años, desde hace 3 meses)."}, {"section": "Desde / Desde hace", "sectionClass": "sec-desde", "q": "'Paul vive en España desde hace veinte años.' ne anlama gelir?", "options": ["Paul yirmi yıldır İspanya'da yaşıyor", "Paul yirmi yıl önce İspanya'ya geldi", "Paul İspanya'da yirmi yıl yaşadı ve gitti", "Paul yirmi yıl sonra İspanya'ya gidecek"], "correct": 0, "explanation": "'Desde hace + süre' geçmişte başlayıp hâlâ devam eden bir eylemi ifade eder. Paul yirmi yıldır İspanya'da yaşıyor."}, {"section": "Verbo Costar", "sectionClass": "sec-costar", "q": "'A mí me ___ mucho pronunciar la erre.' boşluğa ne gelir?", "options": ["cuestan", "cuestas", "cuesta", "cuesto"], "correct": 2, "explanation": "COSTAR: tekil isim/mastar + cuesta. 'Pronunciar' mastar (tekil) → me cuesta. 'R harfini telaffuz etmek bana çok zor geliyor.'"}, {"section": "Verbo Costar", "sectionClass": "sec-costar", "q": "'A mí me ___ mucho los verbos.' boşluğa ne gelir?", "options": ["cuesta", "cuestan", "cuestas", "cuesto"], "correct": 1, "explanation": "COSTAR: çoğul isim + cuestan. 'Los verbos' çoğul → me cuestan. 'Fiiller bana çok zor geliyor.'"}, {"section": "Verbo Costar", "sectionClass": "sec-costar", "q": "COSTAR fiili hangi fiile benzer şekilde çalışır?", "options": ["tener", "ser", "gustar", "ir"], "correct": 2, "explanation": "COSTAR, GUSTAR gibi çalışır: me/te/le/nos/os/les + cuesta (tekil) / cuestan (çoğul). Özne fiilin arkasına gelir."}, {"section": "Verbo Costar", "sectionClass": "sec-costar", "q": "'¿Qué es lo que más te cuesta?' ne sorar?", "options": ["En çok neyi seviyorsun?", "Sana en zor gelen şey ne?", "Ne kadar ödüyorsun?", "Ne istiyorsun?"], "correct": 1, "explanation": "'Lo que más te cuesta' = sana en zor gelen şey. Burada COSTAR = zor gelmek anlamında."}, {"section": "Otros Recursos", "sectionClass": "sec-recursos", "q": "'Para mí, lo más difícil ___ entender a la gente.' boşluğa ne gelir?", "options": ["son", "están", "es", "hay"], "correct": 2, "explanation": "'Lo más difícil es + mastar/tekil isim'. 'Entender' mastar → es. 'Benim için en zor olan insanları anlamak.'"}, {"section": "Otros Recursos", "sectionClass": "sec-recursos", "q": "'Para mí, son muy difíciles ___.' boşluğa ne gelir?", "options": ["hablar", "la gramática", "el vocabulario", "las palabras largas"], "correct": 3, "explanation": "'Son muy difíciles + çoğul isim'. 'Las palabras largas' çoğul → son. 'Benim için uzun kelimeler çok zor.'"}, {"section": "Otros Recursos", "sectionClass": "sec-recursos", "q": "'Me siento inseguro ___ hablo con nativos.' boşluğa ne gelir?", "options": ["cuando", "porque", "pero", "para"], "correct": 0, "explanation": "'Cuando' = -dığında/olduğunda. 'Ana dili konuşanlarla konuştuğumda güvensiz hissediyorum.'"}, {"section": "Hacer Recomendaciones", "sectionClass": "sec-recom", "q": "'Para perder el miedo a hablar, ___ salir con nativos.' boşluğa ne gelir?", "options": ["va muy bien", "es muy bien", "van muy bien", "son muy bien"], "correct": 0, "explanation": "'Va (muy) bien + mastar/tekil isim'. 'Salir' mastar → va muy bien. 'Konuşma korkusunu yenmek için ana dili konuşanlarla çıkmak çok işe yarar.'"}, {"section": "Hacer Recomendaciones", "sectionClass": "sec-recom", "q": "'Y también ___ los intercambios.' boşluğa ne gelir?", "options": ["va muy bien", "van muy bien", "es muy bien", "vas muy bien"], "correct": 1, "explanation": "'Van (muy) bien + çoğul isim'. 'Los intercambios' çoğul → van muy bien. 'Değişim programları da çok işe yarar.'"}, {"section": "Hacer Recomendaciones", "sectionClass": "sec-recom", "q": "'Tienes que hablar mucho para perder el miedo.' Bu cümle ne ifade eder?", "options": ["İstek", "Zorunluluk/tavsiye", "Soru", "Şikayet"], "correct": 1, "explanation": "'Tienes que + mastar' = zorunluluk/güçlü tavsiye. 'Korkuyu yenmek için çok konuşman gerekiyor.'"}, {"section": "Hacer Recomendaciones", "sectionClass": "sec-recom", "q": "'Lo mejor es repetir muchas veces una frase.' Bu cümle ne yapıyor?", "options": ["Tavsiye veriyor", "Soru soruyor", "Şikayet ediyor", "Emir veriyor"], "correct": 0, "explanation": "'Lo mejor es + mastar' = en iyisi ... yapmaktır. Tavsiye verme yapısı. 'En iyisi bir cümleyi çok kez tekrarlamaktır.'"}, {"section": "Aprendizaje de Lenguas", "sectionClass": "sec-aprend", "q": "Hangisi 'ESCUCHAR' (dinleme) etkinliklerinden biridir?", "options": ["Pódcasts", "Pósters", "Novelas", "Un diario"], "correct": 0, "explanation": "ESCUCHAR: canciones, pódcasts, la radio, una conversación, audiolibros. Pódcasts dinleme etkinliğidir."}, {"section": "Aprendizaje de Lenguas", "sectionClass": "sec-aprend", "q": "'Hablar con fluidez' ne anlama gelir?", "options": ["Yavaş yavaş konuşmak", "Sessiz konuşmak", "Yanlış konuşmak", "Akıcı konuşmak"], "correct": 3, "explanation": "'Con fluidez' = akıcı bir şekilde. 'Hablar con fluidez' = akıcı konuşmak."}, {"section": "Aprendizaje de Lenguas", "sectionClass": "sec-aprend", "q": "'Cometer errores' ne anlama gelir?", "options": ["Hata yapmak", "Hata bulmak", "Hata düzeltmek", "Hatadan kaçınmak"], "correct": 0, "explanation": "'Cometer errores' = hata yapmak. Dil öğreniminin doğal bir parçasıdır."}, {"section": "Aprendizaje de Lenguas", "sectionClass": "sec-aprend", "q": "Hangisi 'ESCRIBIR' (yazma) etkinliklerinden biri DEĞİLDİR?", "options": ["en voz alta", "un diario", "textos", "mensajes"], "correct": 0, "explanation": "'En voz alta' (yüksek sesle) LEER (okuma) etkinliğidir. Textos, un diario, mensajes yazma etkinlikleridir."}, {"section": "Aprendizaje de Lenguas", "sectionClass": "sec-aprend", "q": "'Dominar un idioma' ne anlama gelir?", "options": ["Bir dili başlatmak", "Bir dili öğretmek", "Bir dili unutmak", "Bir dile hakim olmak"], "correct": 3, "explanation": "'Dominar un idioma' = bir dile hakim olmak/ustalıkla bilmek. 'Dominar' = kontrol etmek, hakim olmak."}, {"section": "Sentimientos y Emociones", "sectionClass": "sec-sent", "q": "Hangisi 'SENTIRSE' fiiliyle kullanılan duygulardan biri DEĞİLDİR?", "options": ["vergüenza", "inseguro", "bien", "libre"], "correct": 0, "explanation": "'Vergüenza' (utanç) DAR fiiliyle kullanılır: me da vergüenza. SENTIRSE ile: bien, mal, fatal, frustrado, inseguro, ridículo, raro, libre."}, {"section": "Sentimientos y Emociones", "sectionClass": "sec-sent", "q": "'Me da vergüenza hablar en público.' ne anlama gelir?", "options": ["Topluluk önünde konuşmak beni korkutuyor", "Topluluk önünde iyi konuşuyorum", "Topluluk önünde konuşmayı seviyorum", "Topluluk önünde konuşmak beni utandırıyor"], "correct": 3, "explanation": "'Dar vergüenza' = utandırmak. 'Me da vergüenza' = beni utandırıyor/utanıyorum."}, {"section": "Sentimientos y Emociones", "sectionClass": "sec-sent", "q": "'Lo paso muy bien con mis amigos.' ne anlama gelir?", "options": ["Arkadaşlarıma para veriyorum", "Arkadaşlarımla sorunum var", "Arkadaşlarımı geçiyorum", "Arkadaşlarımla çok iyi vakit geçiriyorum"], "correct": 3, "explanation": "'Pasarlo bien/mal/fatal' = iyi/kötü/berbat vakit geçirmek. 'Lo paso muy bien' = çok iyi vakit geçiriyorum."}, {"section": "Sentimientos y Emociones", "sectionClass": "sec-sent", "q": "'DAR' fiili duygularla kullanıldığında hangi yapıda olur?", "options": ["Yo doy + duygu", "Da + me + fiil", "Doy + yo + duygu", "Me/te/le + da + duygu"], "correct": 3, "explanation": "'Dar' GUSTAR gibi çalışır: me/te/le/nos/os/les + da + vergüenza/miedo. 'A mí me da miedo' = Beni korkutuyor."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Lucía nerede yaşıyor?", "options": ["Amsterdam, Hollanda", "Lyon, Fransa", "Atina, Yunanistan", "Vancouver, Kanada"], "correct": 0, "explanation": "Lucía: Amsterdam (Holanda). Başka bir ülkede yaşamayı çok seviyor."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Lucía ne zaman güvensiz hissediyor?", "options": ["Alışveriş yaparken", "Televizyon izlerken", "Arkadaşlarıyla konuşurken", "İş görüşmesi yaparken"], "correct": 3, "explanation": "'Me siento un poco insegura cuando hago entrevistas de trabajo.' İş görüşmesi yaparken güvensiz hissediyor."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Sergio'ya göre başka bir dil konuşmak neye benzer?", "options": ["Bir kitap okumaya", "Film izlemeye", "Bir oyun kazanmaya", "Başka biri olmayı oynamaya"], "correct": 3, "explanation": "'Hablar otro idioma es un poco como jugar a ser otra persona.' = Başka biri olmayı oynamak gibi."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Sergio ne zaman çok kötü hissediyor?", "options": ["Yemek yerken", "İş bulamadığında", "Yalnız kaldığında", "İnsanlar onu düzelttiğinde"], "correct": 3, "explanation": "'Me siento fatal cuando la gente me corrige.' İnsanlar onu düzelttiğinde (gramer hatası vs.) çok kötü hissediyor."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Rita ne zaman hayal kırıklığına uğruyor?", "options": ["Arkadaşlarının şakalarını anlamadığında", "İş bulamadığında", "Yemek yapamadığında", "Evini özlediğinde"], "correct": 0, "explanation": "'A veces me siento un poco frustrada cuando no entiendo las bromas que hacen mis amigos.' Arkadaşlarının şakalarını anlamadığında."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Santiago kendini neden bazen üzgün hissediyor?", "options": ["Ailesi ve en iyi arkadaşları uzakta olduğu için", "Dili öğrenemediği için", "İşini sevmediği için", "Yemekleri beğenmediği için"], "correct": 0, "explanation": "'A veces me siento un poco triste porque mi familia y mis mejores amigos están lejos.' Ailesi ve arkadaşları uzakta."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Laura neden konuştuğunda gülünç hissediyor?", "options": ["Çok aksanı olduğu için", "Çok yavaş konuştuğu için", "Kelimeler bulamadığı için", "Yanlış dilde konuştuğu için"], "correct": 0, "explanation": "'Tengo mucho acento y por eso me siento ridícula cuando hablo.' Çok aksanı olduğu için gülünç hissediyor."}, {"section": "Okuduğunu Anlama", "sectionClass": "sec-okuma", "q": "Alejandro ne zaman hayal kırıklığına uğruyor?", "options": ["İnsanlarla konuştuğunda", "Arkadaş bulamadığında", "Yemek yaptığında", "Resmi belgeleri anlamadığında"], "correct": 3, "explanation": "'Me siento un poco frustrado cuando no entiendo los documentos oficiales.' Resmi belgeleri anlamadığında."}];
+var answered={};var timerInterval;var timeLeft=50*60;
+function renderQuestions(){
+var c=document.getElementById("questionsContainer");var L=["A","B","C","D"];
+for(var i=0;i<questions.length;i++){
+if(i===READING_START){
+var dv=document.createElement("div");dv.className="divider";
+dv.innerHTML='<div class="divider-text">📖 Okuduğunu Anlama – ¿Qué sienten en el extranjero?</div>';
+c.appendChild(dv);
+var rb=document.createElement("div");rb.className="reading-box";
+rb.innerHTML='<div class="rtitle">🌍 Yurt Dışında Ne Hissediyorlar?</div><p style="margin-bottom:12px;color:rgba(255,255,255,0.6);font-size:12px">Cuando vas a vivir a un país extranjero pueden aparecer muchas emociones: negativas, como la ansiedad, el miedo o la frustración; pero también positivas, como la ilusión, el entusiasmo, el sentimiento de libertad…</p><div><span class="person p1">LUCÍA – Ámsterdam (Holanda) 🇳🇱</span><p>"Me encanta vivir en otro país porque cada día descubro cosas nuevas. ¡Y lo paso muy bien con mis nuevos amigos! Pero me siento un poco insegura cuando hago entrevistas de trabajo, por ejemplo. Siempre pienso que los nativos lo hacen mejor".</p></div><div><span class="person p2">SERGIO – Atenas (Grecia) 🇬🇷</span><p>"Me gusta mucho vivir en un país donde la gente habla otro idioma. Hablar otro idioma es un poco como jugar a ser otra persona. Pero me siento fatal cuando la gente me corrige. Para mí la corrección gramatical no es lo más importante".</p></div><div><span class="person p3">RITA – Düsseldorf (Alemania) 🇩🇪</span><p>"Me siento muy bien cuando hablo con alguien y no nota que soy extranjera. ¡Eso quiere decir que hablo bien! Pero a veces me siento un poco frustrada cuando no entiendo las bromas que hacen mis amigos…".</p></div><div><span class="person p4">SANTIAGO – Vancouver (Canadá) 🇨🇦</span><p>"Aquí me siento muy libre. En un país extranjero, como tu cultura es distinta, nadie te juzga y puedes empezar de cero. ¡Me encanta esa libertad! Pero a veces me siento un poco triste porque mi familia y mis mejores amigos están lejos".</p></div><div><span class="person p5">LAURA – Lyon (Francia) 🇫🇷</span><p>"Vivo en Francia desde hace poco tiempo y no tengo buen nivel de francés. Tengo mucho acento y por eso me siento ridícula cuando hablo. Todavía me da un poco de vergüenza hablar en tiendas o bares".</p></div><div><span class="person p6">ALEJANDRO – Rabat (Marruecos) 🇲🇦</span><p>"Es muy interesante vivir en otro país, aprendes mucho. Pero me siento un poco frustrado cuando no entiendo los documentos oficiales. Soy muy independiente y no me gusta tener que pedir ayuda".</p></div>';
+c.appendChild(rb);
+}
+var q=questions[i];var card=document.createElement("div");card.className="question-card";card.id="card-"+i;var oh="";
+for(var j=0;j<q.options.length;j++){oh+='<button class="option-btn" id="opt-'+i+"-"+j+'" onclick="selectOption('+i+","+j+')"><span class="letter">'+L[j]+"</span><span>"+q.options[j]+"</span></button>";}
+card.innerHTML='<span class="section-label '+q.sectionClass+'">'+q.section+'</span><div class="question-number">Soru '+(i+1)+" / "+TOTAL+'</div><div class="question-text">'+q.q+'</div><div class="options-grid">'+oh+'</div><div class="explanation" id="exp-'+i+'"></div>';
+c.appendChild(card);
+}}
+function selectOption(qi,oi){
+if(answered[qi]!==undefined)return;answered[qi]=oi;var q=questions[qi];var ok=oi===q.correct;
+var card=document.getElementById("card-"+qi);var exp=document.getElementById("exp-"+qi);
+for(var j=0;j<q.options.length;j++){var btn=document.getElementById("opt-"+qi+"-"+j);btn.classList.add("disabled");if(j===q.correct)btn.classList.add("correct");if(j===oi&&!ok)btn.classList.add("wrong");}
+if(ok){card.classList.add("correct-card");exp.className="explanation correct-exp show";exp.innerHTML="✅ Doğru! "+q.explanation;}
+else{card.classList.add("wrong-card");exp.className="explanation wrong-exp show";exp.innerHTML="❌ Yanlış! "+q.explanation;}
+updateProgress();
+}
+function updateProgress(){var cnt=Object.keys(answered).length;document.getElementById("progressText").textContent=cnt+" / "+TOTAL;document.getElementById("progressBar").style.width=(cnt/TOTAL*100)+"%";}
+function startTimer(){timerInterval=setInterval(function(){timeLeft--;if(timeLeft<=0){clearInterval(timerInterval);submitTest();return;}var m=Math.floor(timeLeft/60),s=timeLeft%60;var el=document.getElementById("timer");el.textContent="⏱ "+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(timeLeft<=120)el.className="timer danger";else if(timeLeft<=300)el.className="timer warning";},1000);}
+function submitTest(){
+clearInterval(timerInterval);document.getElementById("submitBtn").disabled=true;
+for(var i=0;i<questions.length;i++){if(answered[i]===undefined){answered[i]=-1;var card=document.getElementById("card-"+i);card.classList.add("wrong-card");for(var j=0;j<questions[i].options.length;j++){var btn=document.getElementById("opt-"+i+"-"+j);btn.classList.add("disabled");if(j===questions[i].correct)btn.classList.add("correct");}var exp=document.getElementById("exp-"+i);exp.className="explanation wrong-exp show";exp.innerHTML="⚠️ Cevaplanmadı! "+questions[i].explanation;}}
+var ct=0;var ss={};
+for(var i=0;i<questions.length;i++){var ok=answered[i]===questions[i].correct;if(ok)ct++;var sn=questions[i].section;if(!ss[sn])ss[sn]={correct:0,total:0};ss[sn].total++;if(ok)ss[sn].correct++;}
+var wt=TOTAL-ct;var pct=Math.round(ct/TOTAL*100);
+document.getElementById("correctCount").textContent=ct;document.getElementById("wrongCount").textContent=wt;
+var circle=document.getElementById("scoreCircle");circle.textContent="%"+pct;
+var sc=pct>=70?"#22c55e":pct>=50?"#f59e0b":"#ef4444";
+circle.style.setProperty("--score-color",sc);circle.style.setProperty("--score-deg",(pct/100*360)+"deg");
+var sh="";for(var name in ss){var d=ss[name];var sp=Math.round(d.correct/d.total*100);sh+='<div class="section-score-item"><div class="ss-title">'+name+'</div><div class="ss-value">%'+sp+'</div><div class="ss-detail">'+d.correct+"/"+d.total+" doğru</div></div>";}
+document.getElementById("sectionScores").innerHTML=sh;
+var panel=document.getElementById("resultsPanel");panel.classList.add("show");panel.scrollIntoView({behavior:"smooth"});
+}
+renderQuestions();startTimer();
+</script>
+</body>
+</html>
